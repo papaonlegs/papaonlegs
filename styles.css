@@ -33,6 +33,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-height: 3.5rem; /* the avatar's height, but grows with larger text */
   margin: 0 0 0.15rem;
 }
 .identity-left {
@@ -69,6 +70,40 @@ h2 {
   color: var(--muted);
   font-weight: 600;
   margin: 0 0 0.9rem;
+}
+/* Only "Writing" takes up space. The link under it hangs in the gap beside the
+   avatar, so it never moves the page. ::before makes both easier to tap. */
+.site-nav {
+  position: relative;
+  flex-shrink: 0;
+}
+.site-nav .nav-link {
+  display: block;
+  position: relative;
+}
+.site-nav .nav-link + .nav-link {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  line-height: 1.25;
+}
+.site-nav .nav-link::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem 0;
+}
+.site-nav .nav-link + .nav-link::before {
+  inset: 0 -0.5rem -0.5rem;
+}
+/* Very large text on a small screen: give the links their own lines. */
+@media (max-width: 18em) {
+  .identity {
+    flex-wrap: wrap;
+  }
+  .site-nav .nav-link + .nav-link {
+    position: relative;
+    line-height: inherit;
+  }
 }
 .nav-link {
   flex-shrink: 0;
@@ -115,6 +150,36 @@ ul.services li a {
 }
 ul.services li a:hover {
   text-decoration: underline;
+}
+.involved li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+.involved .mark {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  border-radius: 8px;
+}
+.involved svg.mark {
+  border: 1px solid var(--rule);
+}
+ul.involved li a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+ul.involved li a:hover {
+  text-decoration-color: var(--fg);
+}
+.tag {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 .series-box {
   border: 1px solid var(--rule);
