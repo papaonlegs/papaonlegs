@@ -159,9 +159,9 @@ ul.services li a:hover {
 .involved .mark {
   flex-shrink: 0;
   margin-top: 0.15rem;
-  border-radius: 8px;
 }
 .involved svg.mark {
+  border-radius: 8px;
   border: 1px solid var(--rule);
 }
 ul.involved li a {

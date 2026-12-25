@@ -1,0 +1,2 @@
+ai-builders.png   AI Builders' own app icon, unchanged, from https://aibuilders.club/api/app-icon?size=192 (25 December 2026)
+open-rattle.svg   Open Rattle's logo, site/logo.svg in https://github.com/openrattleorg/rattle, Apache License 2.0
